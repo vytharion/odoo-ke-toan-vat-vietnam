@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!--
+            Default fallback sequence for GTGT invoice numbering. Real
+            deployments register one ir.sequence per (company, mau so,
+            ky hieu) keyed by the code emitted by
+            invoice_sequence.make_sequence_code(...). This record exists
+            so a fresh install can post one symbol without manual setup.
+        -->
+
+        <record id="vn_gtgt_invoice_sequence_default" model="ir.sequence">
+            <field name="name">Hoa don GTGT - default</field>
+            <field name="code">vn.gtgt.default</field>
+            <field name="prefix"></field>
+            <field name="padding">8</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="implementation">no_gap</field>
+            <field name="use_date_range" eval="False"/>
+        </record>
+
+    </data>
+</odoo>
