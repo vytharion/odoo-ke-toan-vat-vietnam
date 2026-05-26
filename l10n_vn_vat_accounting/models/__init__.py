@@ -6,4 +6,5 @@ from . import account_move
 from . import partner_tax
 from . import res_partner
 from . import vat_declaration
+from . import vat_declaration_xml
 from . import l10n_vn_vat_declaration

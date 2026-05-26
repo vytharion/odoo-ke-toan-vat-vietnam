@@ -15,6 +15,11 @@
                             string="In Mẫu 01/GTGT"
                             type="object"
                             attrs="{'invisible': [('period_label', '=', False)]}"/>
+                    <button name="action_export_xml"
+                            string="Xuất XML HTKK"
+                            type="object"
+                            groups="account.group_account_manager"
+                            attrs="{'invisible': [('period_label', '=', False)]}"/>
                 </header>
                 <sheet>
                     <group string="Chọn kỳ kê khai" col="4">
@@ -25,6 +30,11 @@
                         <field name="company_id" options="{'no_create': True}"/>
                         <field name="currency_id" invisible="1"/>
                         <field name="prior_carryover"/>
+                        <field name="declaration_type"/>
+                    </group>
+                    <group string="Tệ̣p XML HTKK" attrs="{'invisible': [('xml_filename', '=', False)]}">
+                        <field name="xml_filename" readonly="1"/>
+                        <field name="xml_file" filename="xml_filename" readonly="1"/>
                     </group>
                     <group string="Chỉ tiêu Mẫu 01/GTGT" attrs="{'invisible': [('period_label', '=', False)]}">
                         <group string="Đầu vào">

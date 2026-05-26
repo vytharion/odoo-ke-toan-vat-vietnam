@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!--
+            Reviewer-facing demo: one Vietnamese customer, one local
+            supplier, three sales hoa don GTGT (5% / 8% / 10%) and one
+            input invoice — all dated inside Quy 1/2024 so the wizard's
+            "Quarterly Q1/2024" filter surfaces them in one click.
+        -->
+
+        <record id="demo_partner_customer_abc" model="res.partner">
+            <field name="name">Cong ty CP ABC Viet Nam</field>
+            <field name="company_type">company</field>
+            <field name="country_id" ref="base.vn"/>
+            <field name="street">123 Le Loi</field>
+            <field name="city">Quan 1, TP. Ho Chi Minh</field>
+            <field name="vat">0101234567</field>
+            <field name="customer_rank">1</field>
+        </record>
+
+        <record id="demo_partner_supplier_xyz" model="res.partner">
+            <field name="name">Cong ty TNHH XYZ Logistics</field>
+            <field name="company_type">company</field>
+            <field name="country_id" ref="base.vn"/>
+            <field name="street">456 Hai Ba Trung</field>
+            <field name="city">Quan Hoan Kiem, Ha Noi</field>
+            <field name="vat">0107654321</field>
+            <field name="supplier_rank">1</field>
+        </record>
+
+        <record id="demo_vat_declaration_q1_2024" model="l10n.vn.vat.declaration">
+            <field name="period_mode">quarter</field>
+            <field name="period_year">2024</field>
+            <field name="period_number">1</field>
+            <field name="prior_carryover">0</field>
+            <field name="declaration_type">C</field>
+        </record>
+
+    </data>
+</odoo>

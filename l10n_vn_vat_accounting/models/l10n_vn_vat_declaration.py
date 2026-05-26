@@ -17,7 +17,10 @@ remain available.
 
 from __future__ import annotations
 
+import base64
+
 from . import vat_declaration
+from . import vat_declaration_xml
 
 try:  # pragma: no cover - exercised only inside an Odoo runtime
     from odoo import api, fields, models
@@ -110,6 +113,23 @@ if models is not None:  # pragma: no cover - executed by Odoo registry boot
         indicator_40 = fields.Monetary(string="[40]", readonly=True)
         indicator_43 = fields.Monetary(string="[43]", readonly=True)
 
+        declaration_type = fields.Selection(
+            selection=[
+                (vat_declaration_xml.DECLARATION_TYPE_ORIGINAL,
+                 "Chinh thuc (Original)"),
+                (vat_declaration_xml.DECLARATION_TYPE_AMENDED,
+                 "Bo sung (Amendment)"),
+            ],
+            default=vat_declaration_xml.DECLARATION_TYPE_ORIGINAL,
+            required=True,
+        )
+        xml_filename = fields.Char(readonly=True)
+        xml_file = fields.Binary(
+            string="HTKK XML",
+            readonly=True,
+            help="Mau 01/GTGT XML envelope ready to upload to HTKK / iHTKK.",
+        )
+
         def _build_period(self) -> vat_declaration.DeclarationPeriod:
             self.ensure_one()
             try:
@@ -192,3 +212,70 @@ if models is not None:  # pragma: no cover - executed by Odoo registry boot
             return self.env.ref(
                 "l10n_vn_vat_accounting.action_report_l10n_vn_vat_declaration"
             ).report_action(self)
+
+        def _stored_values_as_decimal(self) -> dict:
+            self.ensure_one()
+            return {
+                code: vat_declaration._as_decimal(
+                    getattr(self, field_name) or 0, field_name
+                )
+                for code, field_name in _INDICATOR_FIELDS.items()
+            }
+
+        def _snapshot_declaration(self) -> vat_declaration.VatDeclaration:
+            self.ensure_one()
+            period = self._build_period()
+            values = self._stored_values_as_decimal()
+            lines = tuple(
+                vat_declaration.DeclarationLine(code=code, label=label, value=values[code])
+                for code, label in vat_declaration.DECLARATION_INDICATORS
+            )
+            return vat_declaration.VatDeclaration(
+                period=period,
+                lines=lines,
+                prior_carryover=values["22"],
+            )
+
+        def _taxpayer_profile(self) -> vat_declaration_xml.TaxpayerProfile:
+            self.ensure_one()
+            partner = self.company_id.partner_id
+            mst = (partner.vat or getattr(partner, "l10n_vn_mst", "")) or ""
+            try:
+                return vat_declaration_xml.TaxpayerProfile(
+                    mst=mst,
+                    name=self.company_id.name,
+                    address=partner.street or None,
+                    district=getattr(partner, "l10n_vn_district", None) or None,
+                    province=partner.state_id.name if partner.state_id else None,
+                    phone=partner.phone or None,
+                    email=partner.email or None,
+                )
+            except vat_declaration.DeclarationFormatError as exc:
+                raise UserError(str(exc)) from exc
+
+        def action_export_xml(self):
+            self.ensure_one()
+            if not self.period_label:
+                raise UserError(
+                    "Tong hop so lieu before exporting the HTKK XML envelope."
+                )
+            declaration = self._snapshot_declaration()
+            taxpayer = self._taxpayer_profile()
+            payload = vat_declaration_xml.build_declaration_xml(
+                declaration,
+                taxpayer,
+                declaration_type=self.declaration_type,
+            )
+            filename = vat_declaration_xml.suggested_filename(declaration, taxpayer)
+            self.write({
+                "xml_filename": filename,
+                "xml_file": base64.b64encode(payload),
+            })
+            return {
+                "type": "ir.actions.act_url",
+                "url": (
+                    "/web/content/?model=%s&id=%d&field=xml_file"
+                    "&filename_field=xml_filename&download=true"
+                ) % (self._name, self.id),
+                "target": "self",
+            }
