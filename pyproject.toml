@@ -1,0 +1,14 @@
+[project]
+name = "l10n-vn-vat-accounting"
+version = "16.0.1.0.0"
+description = "Vietnamese VAT accounting localization addon for Odoo 16"
+requires-python = ">=3.9"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
