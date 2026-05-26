@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!--
+            Vi tri tai khoa (fiscal position) cho khach hang/nha cung cap noi dia.
+            Khong remap thue — chi danh dau de chon mac dinh trong form khach hang.
+        -->
+        <record id="vn_fp_domestic" model="account.fiscal.position.template">
+            <field name="name">Trong nuoc</field>
+            <field name="sequence">10</field>
+            <field name="country_id" ref="base.vn"/>
+            <field name="auto_apply" eval="True"/>
+            <field name="chart_template_id" ref="vn_chart_template_tt200"/>
+        </record>
+
+        <!--
+            Xuat khau: doi tac ngoai Viet Nam. Mapping thue:
+              VAT 10% / 8% / 5% Ban hang -> VAT 0% Ban hang
+              VAT 10% / 8% / 5% Mua vao  -> VAT 0% Mua vao (NK hang ve tu nuoc ngoai)
+        -->
+        <record id="vn_fp_export" model="account.fiscal.position.template">
+            <field name="name">Xuat khau / Nuoc ngoai</field>
+            <field name="sequence">20</field>
+            <field name="auto_apply" eval="True"/>
+            <field name="chart_template_id" ref="vn_chart_template_tt200"/>
+        </record>
+
+        <record id="vn_fp_export_map_sale_10" model="account.fiscal.position.tax.template">
+            <field name="position_id" ref="vn_fp_export"/>
+            <field name="tax_src_id" ref="vn_vat_sale_10"/>
+            <field name="tax_dest_id" ref="vn_vat_sale_0"/>
+        </record>
+
+        <record id="vn_fp_export_map_sale_8" model="account.fiscal.position.tax.template">
+            <field name="position_id" ref="vn_fp_export"/>
+            <field name="tax_src_id" ref="vn_vat_sale_8"/>
+            <field name="tax_dest_id" ref="vn_vat_sale_0"/>
+        </record>
+
+        <record id="vn_fp_export_map_sale_5" model="account.fiscal.position.tax.template">
+            <field name="position_id" ref="vn_fp_export"/>
+            <field name="tax_src_id" ref="vn_vat_sale_5"/>
+            <field name="tax_dest_id" ref="vn_vat_sale_0"/>
+        </record>
+
+        <record id="vn_fp_export_map_purchase_10" model="account.fiscal.position.tax.template">
+            <field name="position_id" ref="vn_fp_export"/>
+            <field name="tax_src_id" ref="vn_vat_purchase_10"/>
+            <field name="tax_dest_id" ref="vn_vat_purchase_0"/>
+        </record>
+
+        <record id="vn_fp_export_map_purchase_8" model="account.fiscal.position.tax.template">
+            <field name="position_id" ref="vn_fp_export"/>
+            <field name="tax_src_id" ref="vn_vat_purchase_8"/>
+            <field name="tax_dest_id" ref="vn_vat_purchase_0"/>
+        </record>
+
+        <record id="vn_fp_export_map_purchase_5" model="account.fiscal.position.tax.template">
+            <field name="position_id" ref="vn_fp_export"/>
+            <field name="tax_src_id" ref="vn_vat_purchase_5"/>
+            <field name="tax_dest_id" ref="vn_vat_purchase_0"/>
+        </record>
+
+        <!--
+            Giam VAT theo Nghi quyet 43/2022/QH15 + Nghi quyet 101/2023/QH15
+            + Nghi dinh 94/2023/ND-CP: nhom hang hoa dich vu chiu thue 10%
+            duoc tam giam con 8%.
+        -->
+        <record id="vn_fp_vat_reduction_8" model="account.fiscal.position.template">
+            <field name="name">Giam VAT 10% -> 8% (NQ 43/2022, NQ 101/2023)</field>
+            <field name="sequence">30</field>
+            <field name="country_id" ref="base.vn"/>
+            <field name="chart_template_id" ref="vn_chart_template_tt200"/>
+        </record>
+
+        <record id="vn_fp_vat_reduction_8_map_sale" model="account.fiscal.position.tax.template">
+            <field name="position_id" ref="vn_fp_vat_reduction_8"/>
+            <field name="tax_src_id" ref="vn_vat_sale_10"/>
+            <field name="tax_dest_id" ref="vn_vat_sale_8"/>
+        </record>
+
+        <record id="vn_fp_vat_reduction_8_map_purchase" model="account.fiscal.position.tax.template">
+            <field name="position_id" ref="vn_fp_vat_reduction_8"/>
+            <field name="tax_src_id" ref="vn_vat_purchase_10"/>
+            <field name="tax_dest_id" ref="vn_vat_purchase_8"/>
+        </record>
+
+    </data>
+</odoo>
