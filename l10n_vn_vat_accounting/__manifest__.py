@@ -19,7 +19,10 @@
     "depends": [
         "account",
     ],
-    "data": [],
+    "data": [
+        "data/account_chart_template_data.xml",
+        "data/account.account.template.csv",
+    ],
     "demo": [],
     "installable": True,
     "application": False,
