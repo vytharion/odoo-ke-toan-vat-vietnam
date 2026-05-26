@@ -26,6 +26,8 @@
         "data/account_tax_template_data.xml",
         "data/account_fiscal_position_template_data.xml",
         "data/ir_sequence_data.xml",
+        "reports/l10n_vn_vat_declaration_template.xml",
+        "views/l10n_vn_vat_declaration_views.xml",
     ],
     "demo": [],
     "installable": True,

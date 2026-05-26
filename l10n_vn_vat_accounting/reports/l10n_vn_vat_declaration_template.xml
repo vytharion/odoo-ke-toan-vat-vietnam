@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_l10n_vn_vat_declaration" model="ir.actions.report">
+        <field name="name">To khai thue GTGT - Mau 01/GTGT</field>
+        <field name="model">l10n.vn.vat.declaration</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_vn_vat_accounting.report_l10n_vn_vat_declaration_document</field>
+        <field name="report_file">l10n_vn_vat_accounting.report_l10n_vn_vat_declaration_document</field>
+        <field name="binding_model_id" ref="model_l10n_vn_vat_declaration"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_l10n_vn_vat_declaration_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center">
+                            TỜ KHAI THUẾ GIÁ TRỊ GIA TĂNG
+                        </h2>
+                        <h3 class="text-center">
+                            (Mẫu số 01/GTGT — Thông tư 80/2021/TT-BTC)
+                        </h3>
+
+                        <div class="row mt32 mb32">
+                            <div class="col-6">
+                                <strong>Người nộp thuế: </strong>
+                                <span t-field="doc.company_id.name"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Kỳ kê khai: </strong>
+                                <span t-field="doc.period_label"/>
+                            </div>
+                        </div>
+
+                        <table class="table table-sm table-bordered o_vn_vat_declaration_table">
+                            <thead>
+                                <tr>
+                                    <th class="text-center" style="width: 10%">Chỉ tiêu</th>
+                                    <th>Nội dung</th>
+                                    <th class="text-right" style="width: 25%">Giá trị (VND)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-center">[22]</td>
+                                    <td>Thuế GTGT còn được khấu trừ kỳ trước chuyển sang</td>
+                                    <td class="text-right">
+                                        <span t-field="doc.indicator_22"
+                                              t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">[23]</td>
+                                    <td>Giá trị HHDV mua vào</td>
+                                    <td class="text-right">
+                                        <span t-field="doc.indicator_23"
+                                              t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">[24]</td>
+                                    <td>Thuế GTGT của HHDV mua vào</td>
+                                    <td class="text-right">
+                                        <span t-field="doc.indicator_24"
+                                              t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr class="o_vn_vat_subtotal">
+                                    <td class="text-center"><strong>[25]</strong></td>
+                                    <td><strong>Tổng số thuế GTGT đầu vào được khấu trừ kỳ này</strong></td>
+                                    <td class="text-right">
+                                        <strong>
+                                            <span t-field="doc.indicator_25"
+                                                  t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">[26]</td>
+                                    <td>HHDV bán ra không chịu thuế GTGT</td>
+                                    <td class="text-right">
+                                        <span t-field="doc.indicator_26"
+                                              t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">[29]</td>
+                                    <td>Doanh thu HHDV bán ra chịu thuế suất 0%</td>
+                                    <td class="text-right">
+                                        <span t-field="doc.indicator_29"
+                                              t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">[30]</td>
+                                    <td>Doanh thu HHDV bán ra chịu thuế suất 5%</td>
+                                    <td class="text-right">
+                                        <span t-field="doc.indicator_30"
+                                              t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">[31]</td>
+                                    <td>Thuế GTGT của HHDV bán ra chịu thuế suất 5%</td>
+                                    <td class="text-right">
+                                        <span t-field="doc.indicator_31"
+                                              t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">[32]</td>
+                                    <td>Doanh thu HHDV bán ra chịu thuế suất 10%</td>
+                                    <td class="text-right">
+                                        <span t-field="doc.indicator_32"
+                                              t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">[32a]</td>
+                                    <td>Doanh thu HHDV bán ra chịu thuế suất 8% (giảm thuế)</td>
+                                    <td class="text-right">
+                                        <span t-field="doc.indicator_32_a"
+                                              t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">[33]</td>
+                                    <td>Thuế GTGT của HHDV bán ra chịu thuế suất 8% và 10%</td>
+                                    <td class="text-right">
+                                        <span t-field="doc.indicator_33"
+                                              t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr class="o_vn_vat_subtotal">
+                                    <td class="text-center"><strong>[27]</strong></td>
+                                    <td><strong>Tổng doanh thu HHDV bán ra chịu thuế GTGT</strong></td>
+                                    <td class="text-right">
+                                        <strong>
+                                            <span t-field="doc.indicator_27"
+                                                  t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                                <tr class="o_vn_vat_subtotal">
+                                    <td class="text-center"><strong>[28]</strong></td>
+                                    <td><strong>Tổng số thuế GTGT của HHDV bán ra</strong></td>
+                                    <td class="text-right">
+                                        <strong>
+                                            <span t-field="doc.indicator_28"
+                                                  t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">[34]</td>
+                                    <td>Tổng doanh thu HHDV bán ra (cả không chịu thuế)</td>
+                                    <td class="text-right">
+                                        <span t-field="doc.indicator_34"
+                                              t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">[35]</td>
+                                    <td>Tổng số thuế GTGT của HHDV bán ra (cộng dồn)</td>
+                                    <td class="text-right">
+                                        <span t-field="doc.indicator_35"
+                                              t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr class="o_vn_vat_total">
+                                    <td class="text-center"><strong>[40]</strong></td>
+                                    <td><strong>Thuế GTGT phải nộp trong kỳ</strong></td>
+                                    <td class="text-right">
+                                        <strong>
+                                            <span t-field="doc.indicator_40"
+                                                  t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                                <tr class="o_vn_vat_total">
+                                    <td class="text-center"><strong>[43]</strong></td>
+                                    <td><strong>Thuế GTGT còn được khấu trừ chuyển sang kỳ sau</strong></td>
+                                    <td class="text-right">
+                                        <strong>
+                                            <span t-field="doc.indicator_43"
+                                                  t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="row mt32">
+                            <div class="col-12 text-right">
+                                <em>NGƯỜI NỘP THUẾ hoặc ĐẠI DIỆN HỢP PHÁP CỦA NGƯỜI NỘP THUẾ</em>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

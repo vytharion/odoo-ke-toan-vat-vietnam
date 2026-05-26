@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_l10n_vn_vat_declaration_form" model="ir.ui.view">
+        <field name="name">l10n.vn.vat.declaration.form</field>
+        <field name="model">l10n.vn.vat.declaration</field>
+        <field name="arch" type="xml">
+            <form string="Tờ khai thuế GTGT - Mẫu 01/GTGT">
+                <header>
+                    <button name="action_compute"
+                            string="Tổng hợp số liệu"
+                            type="object"
+                            class="oe_highlight"/>
+                    <button name="action_print_report"
+                            string="In Mẫu 01/GTGT"
+                            type="object"
+                            attrs="{'invisible': [('period_label', '=', False)]}"/>
+                </header>
+                <sheet>
+                    <group string="Chọn kỳ kê khai" col="4">
+                        <field name="period_mode"/>
+                        <field name="period_year"/>
+                        <field name="period_number"/>
+                        <field name="period_label" readonly="1"/>
+                        <field name="company_id" options="{'no_create': True}"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="prior_carryover"/>
+                    </group>
+                    <group string="Chỉ tiêu Mẫu 01/GTGT" attrs="{'invisible': [('period_label', '=', False)]}">
+                        <group string="Đầu vào">
+                            <field name="indicator_22"/>
+                            <field name="indicator_23"/>
+                            <field name="indicator_24"/>
+                            <field name="indicator_25"/>
+                        </group>
+                        <group string="Đầu ra theo thuế suất">
+                            <field name="indicator_26"/>
+                            <field name="indicator_29"/>
+                            <field name="indicator_30"/>
+                            <field name="indicator_31"/>
+                            <field name="indicator_32"/>
+                            <field name="indicator_32_a"/>
+                            <field name="indicator_33"/>
+                        </group>
+                        <group string="Tổng hợp đầu ra">
+                            <field name="indicator_27"/>
+                            <field name="indicator_28"/>
+                            <field name="indicator_34"/>
+                            <field name="indicator_35"/>
+                        </group>
+                        <group string="Kết quả">
+                            <field name="indicator_40"/>
+                            <field name="indicator_43"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_l10n_vn_vat_declaration" model="ir.actions.act_window">
+        <field name="name">Tờ khai thuế GTGT (Mẫu 01/GTGT)</field>
+        <field name="res_model">l10n.vn.vat.declaration</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_l10n_vn_vat_declaration"
+              name="Mẫu 01/GTGT"
+              parent="account.menu_finance_reports"
+              action="action_l10n_vn_vat_declaration"
+              sequence="200"/>
+
+</odoo>
